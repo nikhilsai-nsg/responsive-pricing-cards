@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive SaaS product pricing cards with Monthly and Yearly billing toggle, accessible controls, and modern dark UI.">
+  <title>Pricing Plans — CloudPulse SaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <main class="pricing-page">
+    <section class="pricing-section" aria-labelledby="pricing-heading">
+      <header class="pricing-header">
+        <span class="eyebrow">Transparent Pricing</span>
+        <h1 id="pricing-heading" class="pricing-title">
+          Scale your workflow with predictable plans
+        </h1>
+        <p class="pricing-subtitle">
+          Start with essential tools and upgrade seamlessly as your team grows.
+          Switch billing cycles at any time.
+        </p>
+
+        <!-- Billing Cycle Toggle -->
+        <div class="billing-control">
+          <div
+            class="billing-toggle"
+            role="group"
+            aria-label="Billing cycle"
+            data-billing="monthly"
+          >
+            <span class="billing-toggle__indicator" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="billing-toggle__btn is-active"
+              data-plan-cycle="monthly"
+              aria-pressed="true"
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              class="billing-toggle__btn"
+              data-plan-cycle="yearly"
+              aria-pressed="false"
+            >
+              <span>Yearly</span>
+              <span class="savings-pill">Save up to 26%</span>
+            </button>
+          </div>
+          <p class="billing-hint" id="billing-status" aria-live="polite">
+            Showing monthly rates. Switch to yearly for annual billing savings.
+          </p>
+        </div>
+      </header>
+
+      <!-- Pricing Cards Grid -->
+      <div class="pricing-grid">
+        <!-- Starter Plan -->
+        <article class="pricing-card" data-plan="starter" aria-labelledby="plan-starter">
+          <div class="pricing-card__top">
+            <div class="pricing-card__header">
+              <h2 id="plan-starter" class="plan-name">Starter</h2>
+            </div>
+            <p class="plan-description">
+              Essential tools for individuals, side projects, and beginners getting started.
+            </p>
+          </div>
+
+          <div class="pricing-card__price-box">
+            <div class="price-row">
+              <span class="price-currency" aria-hidden="true">$</span>
+              <span
+                class="price-amount"
+                data-monthly="9"
+                data-yearly="7"
+              >9</span>
+              <span class="price-period">/month</span>
+            </div>
+            <div class="billing-meta">
+              <span
+                class="billing-note"
+                data-monthly-text="Billed monthly"
+                data-yearly-text="Billed annually ($84/yr)"
+              >Billed monthly</span>
+              <span class="plan-savings" hidden>Save $24/yr</span>
+            </div>
+          </div>
+
+          <hr class="card-divider" aria-hidden="true">
+
+          <div class="pricing-card__features">
+            <h3 class="features-heading">What&apos;s included</h3>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Up to 3 active workspaces</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>5 GB secure cloud storage</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Basic usage analytics</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Standard SSL &amp; backups</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Community &amp; email support</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pricing-card__footer">
+            <button
+              type="button"
+              class="cta-button cta-button--secondary"
+              data-select-plan="Starter"
+              aria-label="Get started with the Starter plan"
+            >
+              Get Started
+            </button>
+          </div>
+        </article>
+
+        <!-- Professional Plan (Highlighted) -->
+        <article class="pricing-card pricing-card--featured" data-plan="professional" aria-labelledby="plan-professional">
+          <div class="pricing-card__top">
+            <div class="pricing-card__header">
+              <h2 id="plan-professional" class="plan-name">Professional</h2>
+              <span class="plan-badge plan-badge--popular">Popular</span>
+            </div>
+            <p class="plan-description">
+              Advanced automation, collaboration, and insights built for growing product teams.
+            </p>
+          </div>
+
+          <div class="pricing-card__price-box">
+            <div class="price-row">
+              <span class="price-currency" aria-hidden="true">$</span>
+              <span
+                class="price-amount"
+                data-monthly="19"
+                data-yearly="15"
+              >19</span>
+              <span class="price-period">/month</span>
+            </div>
+            <div class="billing-meta">
+              <span
+                class="billing-note"
+                data-monthly-text="Billed monthly"
+                data-yearly-text="Billed annually ($180/yr)"
+              >Billed monthly</span>
+              <span class="plan-savings" hidden>Save $48/yr</span>
+            </div>
+          </div>
+
+          <hr class="card-divider" aria-hidden="true">
+
+          <div class="pricing-card__features">
+            <h3 class="features-heading">Everything in Starter, plus</h3>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Unlimited active workspaces</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>50 GB high-speed NVMe storage</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Advanced analytics &amp; CSV exports</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Custom domains &amp; API webhooks</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Team collaboration (up to 10 seats)</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Priority chat &amp; email support</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pricing-card__footer">
+            <button
+              type="button"
+              class="cta-button cta-button--primary"
+              data-select-plan="Professional"
+              aria-label="Choose the Professional plan"
+            >
+              Choose Professional
+            </button>
+          </div>
+        </article>
+
+        <!-- Enterprise Plan -->
+        <article class="pricing-card pricing-card--enterprise" data-plan="enterprise" aria-labelledby="plan-enterprise">
+          <div class="pricing-card__top">
+            <div class="pricing-card__header">
+              <h2 id="plan-enterprise" class="plan-name">Enterprise</h2>
+              <span class="plan-badge plan-badge--value">Best Value</span>
+            </div>
+            <p class="plan-description">
+              Maximum performance, enterprise-grade security, and dedicated onboarding at scale.
+            </p>
+          </div>
+
+          <div class="pricing-card__price-box">
+            <div class="price-row">
+              <span class="price-currency" aria-hidden="true">$</span>
+              <span
+                class="price-amount"
+                data-monthly="39"
+                data-yearly="29"
+              >39</span>
+              <span class="price-period">/month</span>
+            </div>
+            <div class="billing-meta">
+              <span
+                class="billing-note"
+                data-monthly-text="Billed monthly"
+                data-yearly-text="Billed annually ($348/yr)"
+              >Billed monthly</span>
+              <span class="plan-savings" hidden>Save $120/yr</span>
+            </div>
+          </div>
+
+          <hr class="card-divider" aria-hidden="true">
+
+          <div class="pricing-card__features">
+            <h3 class="features-heading">Everything in Professional, plus</h3>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Unlimited team seats &amp; roles</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>500 GB dedicated enterprise storage</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>SAML SSO &amp; real-time audit logs</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>99.99% uptime SLA guarantee</span>
+              </li>
+              <li class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.25 5.625L7.96875 14.375L3.75 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>24/7 dedicated account manager</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pricing-card__footer">
+            <button
+              type="button"
+              class="cta-button cta-button--secondary"
+              data-select-plan="Enterprise"
+              aria-label="Choose the Enterprise plan"
+            >
+              Get Enterprise
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <footer class="pricing-footer">
+        <p class="pricing-disclaimer">
+          Illustrative sample pricing in USD for demonstration purposes. Cancel or switch plans anytime.
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Plan Selection Confirmation Toast -->
+  <div
+    class="selection-toast"
+    id="selection-toast"
+    role="status"
+    aria-live="polite"
+    hidden
+  >
+    <div class="selection-toast__content">
+      <span class="selection-toast__dot" aria-hidden="true"></span>
+      <p class="selection-toast__message" id="selection-toast-message"></p>
+    </div>
+    <button
+      type="button"
+      class="selection-toast__close"
+      id="selection-toast-close"
+      aria-label="Dismiss notification"
+    >
+      &times;
+    </button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
